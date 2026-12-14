@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#101015">
+    <title>Kram — Technology for everyone</title>
+    <meta name="description" content="Kram aims to advance technology through open source so people everywhere can help shape the future. Explore our work on GitHub or support Kram.">
+    <link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+    <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+    <link rel="stylesheet" href="style.css">
+    <script defer src="wallets.js"></script>
+  </head>
+  <body id="top">
+    <header>
+      <img class="logo" src="assets/kram.svg" width="148" height="35" alt="Kram">
+      <a href="#support">Support us
+        <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 3v18m-7-7 7 7 7-7"/></svg>
+      </a>
+    </header>
+
+    <main>
+      <section class="hero" aria-labelledby="mission">
+        <div>
+          <h1 id="mission">Technology <span>for everyone.</span></h1>
+          <p>Kram aims to advance technology through open source so people everywhere can help shape the future.</p>
+          <a class="action-link" href="https://github.com/Kram-Org">
+            <img src="assets/github.svg" alt="" width="23" height="23">
+            Explore on GitHub
+            <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg>
+          </a>
+        </div>
+        <img class="world" src="assets/orbit.webp" width="1400" height="1120" alt="" fetchpriority="high">
+      </section>
+
+      <section id="support" aria-labelledby="support-title">
+        <div>
+          <h2 id="support-title">Support us</h2>
+          <p>Help fund Kram’s open source work.</p>
+          <a class="action-link" href="https://www.patreon.com/cw/KramOrg">
+            <img src="assets/patreon.svg" alt="" width="22" height="22">
+            Join on Patreon
+            <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg>
+          </a>
+          <p>Donating crypto? Check the network and address before sending.</p>
+        </div>
+        <ul class="wallets" aria-label="Donation addresses">
+          <li>
+            <strong><img src="assets/btc.svg" alt="">Bitcoin <small>BTC</small></strong>
+            <code>bc1qs8rc8nt4smhhpfhuvs83gvh7ldesac4ja28cr5</code>
+          </li>
+          <li>
+            <strong><img src="assets/eth.svg" alt="">Ethereum <small>ETH</small></strong>
+            <code>0x71CeB57814cbaE1cCa4F909B4D2B759365Cac354</code>
+          </li>
+          <li>
+            <strong><img src="assets/trx.svg" alt="">TRON <small>TRX</small></strong>
+            <code>TEnN7sYAWwyVndvEDH4n1AmDnUa8Qc13pQ</code>
+          </li>
+          <li>
+            <strong><img src="assets/sol.svg" alt="">Solana <small>SOL</small></strong>
+            <code>CAtJ2UKPbfZkqzLETUyH2zm1fcuuiCc3wHYLjHg45s9W</code>
+          </li>
+          <li>
+            <strong><img src="assets/ton.svg" alt="">Toncoin <small>TON</small></strong>
+            <code>UQCrH7asS58Zl4fwZTbBTR_Nxy2vv-1bhPgOrsRCTy4j9KEY</code>
+          </li>
+        </ul>
+      </section>
+    </main>
+
+    <footer>
+      <span>© 2026 Kram</span>
+      <nav aria-label="Contact Kram">
+        <a href="https://x.com/kramorg_offc"><img src="assets/x.svg" width="16" height="16" alt="X">@kramorg_offc</a>
+        <span>Questions? <a href="mailto:kramOrg@duck.com">kramOrg@duck.com</a></span>
+      </nav>
+      <a href="#top">Back to top
+        <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 21V3m-7 7 7-7 7 7"/></svg>
+      </a>
+    </footer>
+
+    <template id="wallet-tools">
+      <div class="tools">
+        <button class="copy" type="button">
+          <svg aria-hidden="true" viewBox="0 0 24 24">
+            <g class="sheets"><rect x="8" y="8" width="13" height="13" rx="3"/><path d="M5 16a2 2 0 0 1-2-2V6a3 3 0 0 1 3-3h8a2 2 0 0 1 2 2"/></g>
+            <path class="check" d="m4 13 5 5L20 6"/>
+          </svg>
+          <span>Copy</span>
+        </button>
+        <button class="qr" type="button">
+          <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 3h6v6H3zM15 3h6v6h-6zM3 15h6v6H3zM14 14h3v4h4v3M14 18v3h2M21 14v1"/></svg>
+        </button>
+      </div>
+      <output></output>
+    </template>
+
+    <dialog aria-labelledby="network">
+      <form method="dialog">
+        <h2 id="network"></h2>
+        <button aria-label="Close" autofocus>
+          <svg aria-hidden="true" viewBox="0 0 24 24"><path d="m5 5 14 14M19 5 5 19"/></svg>
+        </button>
+      </form>
+      <div class="qr-image"></div>
+      <code></code>
+    </dialog>
+  </body>
+</html>

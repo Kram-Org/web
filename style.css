@@ -1,0 +1,230 @@
+@font-face {
+  font-family: Kram;
+  src: url("assets/kram.woff2") format("woff2");
+  font-display: swap;
+}
+
+@font-face {
+  font-family: Onest;
+  src: url("assets/onest.woff2") format("woff2");
+  font-weight: 100 900;
+  font-display: swap;
+}
+
+:root {
+  --ink: #101015;
+  --ivory: #f6f5ef;
+  --coral: #ff643d;
+  --muted: #bdbdc5;
+  --line: #34343b;
+  color-scheme: dark;
+  background: var(--ink);
+  color: var(--ivory);
+  font-family: Onest, Arial, sans-serif;
+  font-synthesis: none;
+}
+
+* { box-sizing: border-box; }
+body { width: min(87%, 1240px); margin: auto; }
+img { display: block; }
+svg {
+  width: 20px;
+  height: 20px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.85;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+header, footer, dialog form {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+header { padding: clamp(24px, 2.25vw, 36px) 0; }
+.logo { width: clamp(112px, 11vw, 148px); height: auto; }
+
+a, button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-height: 44px;
+  color: inherit;
+  font: inherit;
+  font-weight: 580;
+  text-decoration: none;
+  cursor: pointer;
+}
+header svg, footer svg { color: var(--coral); }
+a:hover, a:active { color: var(--coral); }
+:focus-visible { outline: 3px solid var(--coral); outline-offset: 4px; }
+
+/* Keep the orbital illustration and the two lines of lettering together. */
+.hero {
+  display: grid;
+  align-items: center;
+  grid-template-columns: 51% 49%;
+  padding: clamp(20px, 2vw, 32px) 0 clamp(48px, 4.2vw, 72px);
+}
+.world { width: 110%; height: auto; margin-left: -4%; z-index: -1; }
+h1, h2 {
+  margin: 0;
+  font: 400 min(6.75vw, 96px)/1.04 Kram, Onest, sans-serif;
+  letter-spacing: -0.018em;
+}
+h1 span { display: block; color: var(--coral); }
+p {
+  max-width: 25em;
+  margin: 26px 0 34px;
+  color: var(--muted);
+  font-size: clamp(17px, 1.42vw, 21px);
+  line-height: 1.56;
+  text-wrap: pretty;
+}
+.action-link {
+  background: var(--ivory);
+  color: var(--ink);
+  padding: 16px 23px;
+  border-radius: 12px;
+  font-weight: 630;
+}
+.action-link svg { margin-left: 12px; }
+.action-link:hover, .action-link:active { color: var(--ink); background: var(--coral); }
+
+#support {
+  display: grid;
+  grid-template-columns: 34% 66%;
+  align-items: start;
+  padding: clamp(44px, 4.2vw, 68px) 0 clamp(48px, 5vw, 84px);
+  border-top: 1px solid var(--line);
+}
+h2 { font-size: clamp(40px, 4vw, 58px); }
+#support p { font-size: 17px; max-width: min(90%, 19em); margin: 18px 0 0; }
+#support .action-link { margin-top: 22px; padding: 14px 20px; background: var(--coral); }
+#support .action-link:hover, #support .action-link:active { background: var(--ivory); }
+.wallets { margin: 0; padding: 0; min-width: 0; list-style: none; }
+.wallets li {
+  display: grid;
+  grid-template-columns: minmax(164px, 23%) minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 10px;
+  padding: 19px 0;
+}
+.wallets li:first-child { padding-top: 0; }
+.wallets li:last-child { padding-bottom: 0; }
+.wallets li + li { border-top: 1px solid var(--line); }
+.wallets strong {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  font-weight: 600;
+  font-size: 17px;
+}
+.wallets img { width: 32px; height: 32px; }
+.wallets small { color: var(--muted); font-weight: 500; font-size: 13px; }
+code {
+  color: #dbdbe0;
+  font: 15px/1.55 Consolas, monospace;
+  overflow-wrap: anywhere;
+  -webkit-user-select: all;
+  user-select: all;
+}
+.tools { display: flex; gap: 8px; }
+button {
+  background: transparent;
+  min-width: 44px;
+  padding: 0 10px;
+  border: 1px solid #45454d;
+  border-radius: 10px;
+  font-size: 14px;
+  gap: 7px;
+}
+button:hover, button:active, .copy.done { color: var(--coral); border-color: currentColor; }
+button:active { background: var(--line); }
+.copy { width: 98px; }
+.copy svg { width: 18px; height: 18px; }
+.copy[aria-busy] { cursor: progress; color: var(--muted); }
+.copy .check, .copy.done .sheets, .copy[aria-busy] svg { display: none; }
+.copy.done .check { display: block; }
+output { grid-column: 1 / -1; color: var(--coral); font-size: 15px; }
+/* The button shows success visually. Keep the full announcement available to readers. */
+output:not(.manual) {
+  position: absolute;
+  clip-path: inset(50%);
+}
+
+footer {
+  border-top: 1px solid var(--line);
+  padding: 22px 0;
+  font-size: 14px;
+  color: var(--muted);
+}
+footer svg { width: 17px; }
+footer nav { display: flex; align-items: center; gap: 32px; }
+footer nav a { color: var(--ivory); }
+footer nav span a { text-decoration: underline; text-underline-offset: 4px; }
+@media (max-width: 800px) {
+  footer { flex-wrap: wrap; }
+  footer nav { order: -1; width: 100%; justify-content: space-between; flex-wrap: wrap; gap: 0 16px; margin-bottom: 12px; }
+}
+
+/* The address remains visible when a QR image is missing or slow. */
+dialog {
+  width: min(92%, 390px);
+  padding: 24px;
+  background: var(--ink);
+  color: var(--ivory);
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  text-align: center;
+}
+dialog::backdrop { background: rgb(0 0 0 / 76%); }
+dialog h2 { font: 600 21px Onest, sans-serif; }
+.qr-image {
+  width: min(100%, 259px);
+  aspect-ratio: 1;
+  margin: 22px auto;
+  display: grid;
+  align-items: center;
+}
+.qr-image img { width: 100%; image-rendering: pixelated; border-radius: 10px; }
+dialog code { display: block; }
+
+@media (max-width: 1280px) {
+  #support { grid-template-columns: 31% 69%; }
+  .wallets li { grid-template-columns: 164px minmax(0, 1fr) auto; }
+  code { font-size: 14px; }
+}
+@media (max-width: 1160px) {
+  #support { grid-template-columns: 36% 64%; }
+  .wallets li { grid-template-columns: 1fr auto; }
+  .wallets code { grid-row: 2; grid-column: 1 / -1; font-size: 15px; }
+}
+@media (max-width: 800px) {
+  header { padding: 18px 0; }
+  .hero, #support { grid-template-columns: 100%; padding: 44px 0; }
+  .world { width: min(100%, 460px); margin: 32px auto -15px; }
+  h1 { font-size: min(13.4vw, 80px); }
+  p { margin: 18px 0 26px; }
+  #support { gap: 30px; }
+  #support p { max-width: 26em; }
+  .wallets strong { gap: 7px; }
+  .wallets img { width: 28px; height: 28px; }
+  .wallets code { font-size: 14px; }
+  footer { padding: 14px 0; }
+}
+@media (max-width: 440px) {
+  .wallets strong { font-size: 16px; }
+  .tools { gap: 6px; }
+  .copy { width: 88px; }
+}
+@media (max-width: 365px) {
+  .copy { width: 74px; }
+  .copy svg { display: none; }
+  .wallets strong { font-size: 15px; gap: 5px; }
+  .wallets img { width: 24px; height: 24px; }
+  .wallets small { font-size: 12px; }
+  .wallets li { column-gap: 4px; }
+}
